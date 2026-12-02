@@ -1,0 +1,1225 @@
+/* ============================================================
+   Components: Compact Audio HUD, Cards, Runaway Playground,
+   Lookbook Photo Closet + Interactive Collar Zipper,
+   Care Label Modal, Stage 3 Finale Card, Stage 4 Date Pass
+   ============================================================ */
+
+/* ============================================================
+   1. Persistent Compact Floating HUD (Top-Right Audio Pill)
+   ============================================================ */
+
+.hud-bar {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top, 12px));
+  left: 12px;
+  right: 12px;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* Top-right in RTL */
+  pointer-events: none;
+}
+
+.hud-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(255, 224, 242, 0.64), rgba(214, 232, 255, 0.68));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--obsidian);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(18, 12, 24, 0.14);
+  transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+  white-space: nowrap;
+}
+
+.hud-pill:active {
+  transform: scale(0.95);
+}
+
+.hud-pill.is-unavailable {
+  display: none;
+}
+
+.hud-pill.is-active {
+  border-color: rgba(255, 174, 220, 0.95);
+  box-shadow: 0 8px 26px rgba(255, 106, 169, 0.32), inset 0 0 12px rgba(255, 255, 255, 0.6);
+}
+
+body.mode-velvet .hud-pill {
+  background: linear-gradient(135deg, rgba(35, 16, 40, 0.78), rgba(62, 20, 56, 0.62));
+  border-color: rgba(255, 198, 232, 0.45);
+  color: #fff4fa;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
+}
+
+body.mode-velvet .hud-pill.is-active {
+  border-color: rgba(255, 192, 230, 0.85);
+  box-shadow: 0 0 20px rgba(255, 128, 192, 0.42);
+}
+
+/* Mini Equalizer Bars */
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 13px;
+}
+
+.eq-bars span {
+  display: block;
+  width: 2.5px;
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #ff6aa9 0%, #8f7bff 60%, #7fd4ff 100%);
+  transform-origin: bottom;
+  transform: scaleY(0.32);
+  transition: transform 0.2s ease;
+}
+
+.hud-audio.is-playing .eq-bars span:nth-child(1) {
+  animation: eqBounce 0.75s ease-in-out infinite;
+}
+.hud-audio.is-playing .eq-bars span:nth-child(2) {
+  animation: eqBounce 0.58s ease-in-out infinite 0.18s;
+}
+.hud-audio.is-playing .eq-bars span:nth-child(3) {
+  animation: eqBounce 0.82s ease-in-out infinite 0.32s;
+}
+
+/* ============================================================
+   2. Shared Glass Cards & Chrome Buttons
+   ============================================================ */
+
+.glass-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  border-radius: var(--radius-card);
+  padding: 26px 22px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1.5px solid var(--glass-border);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.chrome-frame::before {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: var(--chrome-gradient);
+  background-size: 200% 200%;
+  animation: chromeSweep 7s ease infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.dark-pastel-card {
+  background: linear-gradient(155deg, rgba(22, 13, 30, 0.86) 0%, rgba(36, 17, 44, 0.82) 100%);
+  border: 1.5px solid rgba(255, 209, 234, 0.45);
+  box-shadow: var(--shadow-dark);
+  color: #fff6fb;
+}
+
+.pill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 209, 234, 0.48);
+  color: #ffd8ee;
+}
+
+.chrome-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  background: var(--chrome-btn-gradient);
+  background-size: 220% 220%;
+  animation: chromeSweep 6s ease infinite;
+  color: var(--obsidian);
+  font-size: 0.98rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow:
+    0 12px 28px rgba(255, 118, 184, 0.35),
+    inset 0 2px 3px rgba(255, 255, 255, 0.9);
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+}
+
+.chrome-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 16px 34px rgba(255, 118, 184, 0.48),
+    inset 0 2px 4px rgba(255, 255, 255, 0.95);
+}
+
+.chrome-btn:active {
+  transform: scale(0.96);
+}
+
+.obsidian-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 11px 20px;
+  border-radius: var(--radius-pill);
+  border: 1.2px solid rgba(255, 214, 235, 0.4);
+  background: linear-gradient(145deg, #1a1223 0%, #0b0710 100%);
+  color: #f6e7f1;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.22);
+}
+
+.glass-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 200, 232, 0.55);
+  background: rgba(24, 10, 28, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #fff2fa;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.glass-chip:active {
+  transform: scale(0.95);
+}
+
+/* ============================================================
+   3. Stage 0 — Gift Entry Card
+   ============================================================ */
+
+.gift-card {
+  padding: 30px 24px 28px;
+}
+
+.gift-emblem {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.gift-bow-svg {
+  width: 112px;
+  height: auto;
+  filter: drop-shadow(0 10px 20px rgba(170, 70, 140, 0.25));
+  animation: bowPulse 3.6s ease-in-out infinite;
+}
+
+.strawberry-badge {
+  position: absolute;
+  bottom: -6px;
+  left: -8px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffffff, #ffd6eb);
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 6px 16px rgba(255, 88, 148, 0.35);
+}
+
+.hero-title {
+  margin: 14px 0 10px;
+  font-size: clamp(1.55rem, 5vw, 2rem);
+  font-weight: 900;
+  line-height: 1.35;
+  color: var(--obsidian);
+}
+
+.hero-subtitle {
+  margin: 0 auto 24px;
+  max-width: 36ch;
+  font-size: 0.96rem;
+  line-height: 1.8;
+  color: #2f1b38;
+  font-weight: 500;
+}
+
+.primary-cta {
+  width: 100%;
+  max-width: 280px;
+}
+
+/* ============================================================
+   4. Stage 1 — The Funny Question & Collision-Free Runaway "No"
+   ============================================================ */
+
+.question-card {
+  padding: 28px 20px 26px;
+}
+
+.question-title {
+  margin: 14px 0 10px;
+  font-size: clamp(1.24rem, 4.3vw, 1.64rem);
+  font-weight: 900;
+  line-height: 1.52;
+  color: #ffffff;
+}
+
+.question-helper {
+  margin: 0 auto 20px;
+  min-height: 3em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: #ffd9ef;
+  font-weight: 500;
+  transition: opacity 0.2s ease;
+}
+
+.question-actions {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 18px;
+  min-height: 152px;
+}
+
+.yes-slot,
+.no-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+}
+
+.yes-btn {
+  z-index: 32;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+}
+
+#runaway-portal {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  pointer-events: none;
+  z-index: 80;
+  overflow: hidden;
+  direction: ltr; /* Guarantees left/top pixels map 1:1 to viewport coordinates */
+}
+
+.no-btn {
+  z-index: 35;
+  touch-action: none;
+  max-width: min(88vw, 340px);
+  white-space: normal;
+  text-align: center;
+  line-height: 1.45;
+  transition:
+    left 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    top 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms ease,
+    background 0.35s ease,
+    color 0.35s ease;
+}
+
+.no-btn.is-dodging {
+  position: fixed;
+  margin: 0;
+}
+
+.no-btn.is-converted {
+  background: var(--chrome-btn-gradient);
+  border-color: #ffffff;
+  color: var(--obsidian);
+  box-shadow: 0 12px 28px rgba(255, 118, 184, 0.48);
+  font-weight: 800;
+  padding: 12px 18px;
+  font-size: 0.88rem;
+}
+
+.celebration-toast {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(255, 214, 235, 0.22), rgba(199, 184, 255, 0.22));
+  border: 1px solid rgba(255, 214, 235, 0.6);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.celebration-toast p {
+  margin: 0 0 10px;
+}
+
+.mini-chrome-btn {
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid #ffffff;
+  background: var(--chrome-gradient);
+  color: var(--obsidian);
+  font-weight: 800;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+/* ============================================================
+   5. Stage 2 — Boutique Lookbook Showcase & Interactive Zipper
+   ============================================================ */
+
+.closet-card {
+  max-width: 470px;
+  padding: 20px 18px 22px;
+}
+
+.closet-title {
+  margin: 10px 0 4px;
+  font-size: clamp(1.24rem, 4.2vw, 1.58rem);
+  font-weight: 900;
+  color: var(--obsidian);
+}
+
+.closet-subtitle {
+  margin: 0 0 12px;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #362040;
+  font-weight: 500;
+}
+
+.sweater-stage {
+  position: relative;
+  margin: 4px auto 12px;
+  width: 100%;
+}
+
+.sweater-lookbook {
+  position: relative;
+  width: 100%;
+  max-width: min(310px, 76vw);
+  aspect-ratio: 4 / 5;
+  margin: 0 auto;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 18px 42px rgba(24, 10, 34, 0.2),
+    0 0 0 1px rgba(255, 198, 232, 0.68);
+  overflow: hidden;
+}
+
+.editorial-pill {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 5;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-en);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  background: rgba(18, 12, 24, 0.84);
+  color: #fff2fa;
+  border: 1px solid rgba(255, 214, 235, 0.6);
+  pointer-events: none;
+}
+
+.sweater-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.sweater-photo.is-switching {
+  opacity: 0.62;
+  transform: scale(0.985);
+}
+
+/* Interactive Zipper Zone aligned over the sweater's vertical center zipper */
+.zipper-zone {
+  position: absolute;
+  left: 50%;
+  top: 11.5%;
+  height: 27.5%;
+  width: 84px;
+  transform: translateX(-50%);
+  z-index: 8;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  outline: none;
+}
+
+.zipper-zone:active {
+  cursor: grabbing;
+}
+
+.zipper-reveal-stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.zipper-wedge {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(30% 4%, 70% 4%, 50% 42%, 50% 42%);
+  overflow: hidden;
+}
+
+.undershirt-tee {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 18%, #ffffff 0%, #f5f2f7 68%, #e4deea 100%);
+  box-shadow: inset 0 5px 10px rgba(18, 12, 24, 0.22);
+}
+
+/* Subtle crew-neck ribbed band on the layered white undershirt */
+.undershirt-tee::before {
+  content: '';
+  position: absolute;
+  top: 10%;
+  left: 22%;
+  right: 22%;
+  height: 24%;
+  border-radius: 50%;
+  border-bottom: 4px solid #e5dfeb;
+}
+
+.collar-fold-shadow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(14, 8, 20, 0.24) 0%,
+    rgba(14, 8, 20, 0) 24%,
+    rgba(14, 8, 20, 0) 76%,
+    rgba(14, 8, 20, 0.24) 100%
+  );
+}
+
+.zipper-teeth-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Glossy Chrome Zipper Pull Handle inside 64x64 touch target */
+.zipper-pull-hit {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 64px;
+  height: 64px;
+  transform: translate(-50%, -26%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 12px;
+  pointer-events: none;
+}
+
+.zipper-slider-head {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: linear-gradient(145deg, #ffffff 0%, #c8d0de 48%, #778094 100%);
+  border: 1px solid rgba(40, 44, 56, 0.72);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.zipper-pull-tab {
+  width: 9px;
+  height: 18px;
+  margin-top: -1px;
+  border-radius: 2px 2px 5px 5px;
+  background: linear-gradient(160deg, #ffffff 0%, #dce2ef 46%, #8892a6 100%);
+  border: 1px solid rgba(40, 44, 56, 0.65);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.34);
+  position: relative;
+}
+
+.zipper-pull-tab::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 5px;
+  border-radius: 2px;
+  background: rgba(34, 38, 48, 0.55);
+}
+
+/* Compact Zipper Hint next to Collar */
+.zipper-hint {
+  position: absolute;
+  top: 18%;
+  left: 8px;
+  z-index: 9;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.zipper-hint span {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(18, 12, 24, 0.84);
+  color: #fff4fa;
+  border: 1px solid rgba(255, 214, 235, 0.6);
+  font-size: 0.68rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+  animation: hintFloat 2s ease-in-out infinite;
+}
+
+.zipper-hint.is-hidden {
+  opacity: 0;
+}
+
+/* Speech-Bubble Toast above Lookbook */
+.speech-toast {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  width: max-content;
+  max-width: min(92vw, 310px);
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: #140d1b;
+  color: #fff3fa;
+  border: 1.5px solid #ffd1ea;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.5;
+  box-shadow: 0 12px 30px rgba(18, 12, 24, 0.34);
+  pointer-events: none;
+}
+
+.speech-toast::after {
+  content: '';
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 12px;
+  height: 12px;
+  background: #140d1b;
+  border-right: 1.5px solid #ffd1ea;
+  border-bottom: 1.5px solid #ffd1ea;
+}
+
+/* Care Label Tag pinned at bottom-left edge of Lookbook Card */
+.care-label-tag {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  z-index: 9;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 9px;
+  border-radius: 9px;
+  background: #fbf7ef;
+  border: 1.5px dashed #b9aa95;
+  color: #362c24;
+  font-size: 0.68rem;
+  font-weight: 800;
+  cursor: pointer;
+  transform: rotate(-5deg);
+  box-shadow: 0 6px 16px rgba(18, 12, 24, 0.24);
+  transition: transform 0.2s ease;
+}
+
+.care-label-tag:hover {
+  transform: rotate(-1deg) scale(1.04);
+}
+
+.care-label-badge {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+  background: #ff6aa9;
+  color: #ffffff;
+  font-size: 0.62rem;
+  font-weight: 800;
+  animation: badgePulse 2.1s ease-in-out infinite;
+}
+
+/* Color Swatches */
+.swatch-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+
+.swatch-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.64);
+  color: var(--obsidian);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.swatch-btn.is-selected {
+  background: #ffffff;
+  border-color: #120c18;
+  box-shadow: 0 6px 16px rgba(18, 12, 24, 0.16);
+  transform: translateY(-2px);
+}
+
+.swatch-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25), 0 1px 3px rgba(0, 0, 0, 0.16);
+  flex-shrink: 0;
+}
+
+.cream-tag {
+  position: absolute;
+  top: -9px;
+  left: 6px;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: #120c18;
+  color: #ffd6eb;
+  font-size: 0.62rem;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.24);
+}
+
+.closet-cta {
+  max-width: 100%;
+  font-size: 0.95rem;
+}
+
+/* ============================================================
+   6. Care Label Modal
+   ============================================================ */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(14, 7, 22, 0.64);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.care-label-card {
+  width: 100%;
+  max-width: 380px;
+  padding: 12px;
+  border-radius: 22px;
+  background: #fbf7ef;
+  color: #2b211a;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.45);
+}
+
+.care-label-stitch-border {
+  border: 2px dashed #c4b59e;
+  border-radius: 16px;
+  padding: 18px 16px;
+  text-align: center;
+}
+
+.care-en {
+  font-family: var(--font-en);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  color: #826f5a;
+  font-weight: 700;
+}
+
+.care-label-head h3 {
+  margin: 4px 0 10px;
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+
+.care-icons-row {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  padding: 8px 0 12px;
+  margin-bottom: 12px;
+  border-top: 1px solid #e7dccb;
+  border-bottom: 1px solid #e7dccb;
+  font-size: 1.25rem;
+}
+
+.care-list {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.care-list li {
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.care-key {
+  font-weight: 800;
+  color: #6b1d45;
+  margin-left: 4px;
+}
+
+.care-val {
+  color: #2f241d;
+  font-weight: 500;
+}
+
+.care-close-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 20px;
+  font-size: 0.9rem;
+}
+
+/* ============================================================
+   7. Stage 3 — 3D WebGL Lily Bouquet Finale
+   ============================================================ */
+
+.stage-finale {
+  overflow: hidden;
+}
+
+.lily-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+  z-index: 1;
+}
+
+.lily-canvas:active {
+  cursor: grabbing;
+}
+
+.bouquet-controls {
+  position: absolute;
+  top: calc(64px + env(safe-area-inset-top, 0px));
+  left: 14px;
+  right: 14px;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.bouquet-controls > * {
+  pointer-events: auto;
+}
+
+.orbit-hint {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(15, 5, 20, 0.56);
+  border: 1px solid rgba(255, 214, 235, 0.3);
+  color: #ffd9ef;
+  font-size: 0.74rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.finale-card {
+  position: absolute;
+  z-index: 6;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 24px);
+  max-width: 470px;
+  max-height: 48dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 18px 18px 16px;
+  background: linear-gradient(155deg, rgba(25, 8, 30, 0.78) 0%, rgba(14, 5, 20, 0.86) 100%);
+  border: 1.2px solid rgba(255, 198, 232, 0.44);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 214, 235, 0.22);
+  color: #fff6fb;
+  text-align: right;
+  transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.4s ease;
+}
+
+.finale-card.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(24px);
+}
+
+.finale-tag {
+  margin-bottom: 8px;
+}
+
+.finale-heading {
+  margin: 0 0 8px;
+  font-size: 1.08rem;
+  font-weight: 900;
+  color: #ffd8ee;
+}
+
+.finale-body,
+.finale-invite {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: rgba(255, 244, 250, 0.92);
+}
+
+.finale-love {
+  margin: 6px 0 8px;
+  font-size: 1rem;
+  font-weight: 900;
+  color: #ffb0d9;
+}
+
+.finale-cta {
+  margin-top: 8px;
+  max-width: 100%;
+  font-size: 0.94rem;
+}
+
+@media (min-width: 900px) {
+  .finale-card {
+    left: auto;
+    right: 28px;
+    bottom: 28px;
+    transform: none;
+    max-width: 420px;
+    max-height: 75dvh;
+    padding: 22px 24px;
+  }
+
+  .finale-card.is-hidden {
+    transform: translateY(24px);
+  }
+}
+
+/* ============================================================
+   8. Stage 4 — Cleaner Screenshot-Ready Date Pass Ticket
+   ============================================================ */
+
+.ticket-scroll {
+  align-items: center;
+}
+
+@media (max-height: 740px) {
+  .ticket-scroll {
+    align-items: flex-start;
+  }
+}
+
+.ticket-wrapper {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.date-ticket {
+  position: relative;
+  width: 100%;
+  border-radius: 26px;
+  padding: 24px 20px 20px;
+  background:
+    radial-gradient(circle at 14% 12%, rgba(255, 168, 222, 0.24) 0%, transparent 45%),
+    radial-gradient(circle at 86% 24%, rgba(168, 216, 255, 0.22) 0%, transparent 46%),
+    radial-gradient(circle at 50% 88%, rgba(199, 174, 255, 0.22) 0%, transparent 50%),
+    linear-gradient(155deg, #1b0a22 0%, #2a1236 48%, #15091d 100%);
+  color: #fff6fb;
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.62),
+    0 0 36px rgba(255, 148, 208, 0.24);
+  overflow: hidden;
+}
+
+/* Holographic Chrome Border */
+.date-ticket::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+  padding: 2px;
+  background: var(--chrome-gradient);
+  background-size: 220% 220%;
+  animation: chromeSweep 7s ease infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Perforated Side Notches */
+.ticket-notch {
+  position: absolute;
+  top: 72%;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #0d0410;
+  border: 1.5px solid rgba(255, 214, 235, 0.6);
+  z-index: 3;
+}
+
+.notch-left {
+  left: -13px;
+}
+
+.notch-right {
+  right: -13px;
+}
+
+.ticket-corner {
+  position: absolute;
+  font-size: 0.95rem;
+  opacity: 0.86;
+  pointer-events: none;
+}
+
+.tc-tr { top: 10px; right: 12px; }
+.tc-tl { top: 10px; left: 12px; }
+.tc-br { bottom: 10px; right: 12px; }
+.tc-bl { bottom: 10px; left: 12px; }
+
+.ticket-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-top: 4px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed rgba(255, 214, 235, 0.35);
+}
+
+.ticket-en-header {
+  font-family: var(--font-en);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.14em;
+  background: var(--chrome-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ticket-status {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, rgba(166, 255, 208, 0.22), rgba(207, 234, 255, 0.22));
+  border: 1px solid rgba(168, 255, 212, 0.65);
+  color: #c8ffe4;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.ticket-guest {
+  margin: 14px 0 12px;
+  text-align: center;
+}
+
+.ticket-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: rgba(255, 214, 235, 0.72);
+  margin-bottom: 3px;
+}
+
+.ticket-guest-name {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.ticket-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.ticket-field {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 214, 235, 0.2);
+  border-radius: 14px;
+  padding: 9px 11px;
+  text-align: right;
+}
+
+.ticket-value {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.55;
+  color: #fff6fb;
+}
+
+.ticket-included {
+  margin-bottom: 10px;
+}
+
+.ticket-sweater-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ticket-sweater-row .ticket-label {
+  margin-bottom: 0;
+}
+
+.ticket-sweater-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.ticket-color-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid #ffffff;
+  flex-shrink: 0;
+}
+
+.ticket-divider {
+  margin: 15px 0 12px;
+  border-top: 1.5px dashed rgba(255, 214, 235, 0.38);
+}
+
+.screenshot-prompt {
+  padding: 11px 12px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(255, 198, 232, 0.18), rgba(199, 184, 255, 0.16));
+  border: 1px solid rgba(255, 214, 235, 0.5);
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.6;
+  color: #ffeaf6;
+}
+
+.ticket-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.action-chip {
+  flex: 1 1 auto;
+  min-width: 150px;
+}
+
+.subtle-chip {
+  opacity: 0.88;
+}
